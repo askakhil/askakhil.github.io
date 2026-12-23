@@ -1,14 +1,29 @@
-# askakhil.github.io — Tesla Fleet API public key hosting
+# askakhil.github.io
 
-This repo is the GitHub Pages user site for `askakhil`. It exists so Tesla can fetch this Fleet API app's public key at:
+My portfolio as a street you can walk down: twelve apps, one lot each, and every stop on a lot shows the next step of using that app.
 
-https://askakhil.github.io/.well-known/appspecific/com.tesla.3p.public-key.pem
+**Open it: https://askakhil.github.io**
 
-Contents:
-- `.well-known/appspecific/com.tesla.3p.public-key.pem` — the app's ECDH P-256 public key (public by design; the private key never leaves Muse's VM)
-- `.nojekyll` — disables Jekyll so GitHub Pages serves the dot-directory
-- `index.html` — placeholder page at the site root
+Built with three.js and TypeScript. There is a plain page version too, which also opens when a browser cannot run 3D.
 
-Why the user-site repo and not a project repo: Tesla fetches the key from the ROOT of the registered domain. A project repo (e.g. askakhil/tesla-key) would serve the file under /tesla-key/.well-known/..., which Tesla never requests. Only the <username>.github.io repo controls the site root.
+## What is here
 
-Publish: push to the default branch of askakhil/askakhil.github.io. GitHub Pages serves user sites automatically from the default branch.
+| Path | What it holds |
+|---|---|
+| `index.html`, `assets/`, `preview.png` | The built site that GitHub Pages serves |
+| `source/` | The code it is built from |
+| `.well-known/appspecific/com.tesla.3p.public-key.pem` | Public key for a personal Tesla Fleet API app. Keep it here: Tesla fetches it from the root of this domain |
+| `.nojekyll` | Makes GitHub Pages serve the `.well-known` folder |
+
+## Run it
+
+```bash
+cd source
+npm install
+npm run dev      # http://localhost:5190
+npm run build    # type-check, then write the site to source/dist
+```
+
+All text, links and stops are in `source/src/content.ts`. Each app's 3D model is in `source/src/exhibits/`. To add one, see `source/tools/EXHIBITS.md`.
+
+Keys: arrows or WASD to walk, N and B for next and back, M for the map. Link straight to a stop with `#<lot>/<stop>`, for example `#whereabouts/3`.
