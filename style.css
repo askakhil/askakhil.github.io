@@ -70,6 +70,7 @@ input[type=range]{width:120px;accent-color:var(--lamp)}
 .wide .words{display:grid;grid-template-columns:1fr 1.1fr 1.3fr;gap:24px clamp(28px,4vw,70px);padding:40px var(--edge) clamp(90px,10vw,160px)}
 .wide .words p+p{margin-top:14px}.wide .words .think+.line{margin-top:18px}
 .desk .off{position:absolute;inset:0;opacity:0;transition:opacity .5s}.unplugged .off{opacity:1}
+.shots img{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}.shots img.on{opacity:1;visibility:visible;transition:opacity .5s}
 .state{color:var(--lamp)}
 .look{cursor:grab;touch-action:pan-y;user-select:none}.look:active{cursor:grabbing}
 .look>img{position:absolute;height:118%!important;width:auto!important;max-width:none;top:-9%;left:0;will-change:transform}
