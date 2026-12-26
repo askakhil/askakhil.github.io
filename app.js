@@ -53,7 +53,7 @@ fetch('img/top.json').then(r=>r.json()).then(at=>{ const pin=$('.pin'), all=$$('
   btns.forEach(b=>b.onclick=()=>{ mode=b.dataset.mode; if(mode==='anchored') anchor=0; press(b,btns); wake(); }); pic.addEventListener('load',wake); addEventListener('resize',wake); wake(); }
 
 // ---- Wallwake ----
-{ const all=$$('[data-scene]'); all.forEach(b=>b.onclick=()=>{ press(b,all); $$('[data-shot]').forEach(i=>i.classList.toggle('on',i.dataset.shot===b.dataset.scene)); }); }
+for(const app of $$('.app:has([data-scene])')){ const all=[...app.querySelectorAll('[data-scene]')]; all.forEach(b=>b.onclick=()=>{ press(b,all); app.querySelectorAll('[data-shot]').forEach(i=>i.classList.toggle('on',i.dataset.shot===b.dataset.scene)); }); }
 $('[data-plug]').onclick=e=>{ const off=$('#wallwake').classList.toggle('unplugged'); e.target.textContent=off?'Plug it back in':'Pull the plug'; $('.state').textContent=off?'On battery. Wallwake let go, so the Mac slept.':'On power. The Mac stays awake.'; };
 
 // ---- Signal Predictor: a short demo cycle, only while it is on screen ----
